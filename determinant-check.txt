@@ -1,0 +1,32 @@
+beta 1
+maximum root or cofactor discrepancy 7.993605777301127e-15
+E |det M2|^beta, exact vs sampled 1.8284271247461912 1.8262366576831293 SE 0.0019108548588998382
+H3 tail coefficient, limit vs t=100 1.7867481719648455 1.8142
+H3 projected tail coefficient, limit vs t=100 0.893374085982423 0.9044
+Projected/full tail ratio, limit vs H3 vs B3 0.5000000000000001 0.49851174071215965 0.5011687363038715
+Counts at threshold (H, projected H, B, projected B) [18142  9044 27380 13722]
+k=2 rescaled matrix tail count and ratio to condition-number tail 27620 1.0087655222790357
+n 3 inverse tail coefficient for H divided by n 0.5955827239882818
+n 4 inverse tail coefficient for H divided by n 0.5984134206021492
+n 63 inverse tail coefficient for H divided by n 0.6341188927450939
+n 64 inverse tail coefficient for H divided by n 0.6341379278510964
+n 255 inverse tail coefficient for H divided by n 0.6359971701427105
+n 256 inverse tail coefficient for H divided by n 0.635998378415862
+n 257 inverse tail coefficient for H divided by n 0.6360020034065896
+n 512 inverse tail coefficient for H divided by n 0.6363089989454611
+beta 2
+maximum root or cofactor discrepancy 8.43769498715119e-15
+E |det M2|^beta, exact vs sampled 3.0000000000000004 2.9840470544714037 SE 0.005930276374140487
+H3 tail coefficient, limit vs t=100 2.0729648968280134 2.0714
+H3 projected tail coefficient, limit vs t=100 1.1055812783082737 1.1063
+Projected/full tail ratio, limit vs H3 vs B3 0.5333333333333332 0.5340832287341895 0.5373531772087254
+Counts at threshold (H, projected H, B, projected B) [20714 11063 27414 14731]
+k=2 rescaled matrix tail count and ratio to condition-number tail 27431 1.0006201211060042
+n 3 inverse tail coefficient for H divided by n 0.6909882989426711
+n 4 inverse tail coefficient for H divided by n 0.5984134206021492
+n 63 inverse tail coefficient for H divided by n 0.6391509539077505
+n 64 inverse tail coefficient for H divided by n 0.6341379278511053
+n 255 inverse tail coefficient for H divided by n 0.6372442138477169
+n 256 inverse tail coefficient for H divided by n 0.6359983784157897
+n 257 inverse tail coefficient for H divided by n 0.6372393520416315
+n 512 inverse tail coefficient for H divided by n 0.6363089989458952

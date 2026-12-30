@@ -1,0 +1,272 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.87in,right=0.87in,top=0.92in,bottom=0.88in,headheight=21pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,unicode-math,graphicx,booktabs,xcolor,fancyhdr,hyperref}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{192E43}
+\definecolor{sea}{HTML}{006D70}
+\definecolor{muted}{HTML}{425E71}
+\definecolor{rulec}{HTML}{C5D6DC}
+\definecolor{soft}{HTML}{EAF4F3}
+\definecolor{rust}{HTML}{A33D17}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Projected inverses in the GOE and GUE},pdfsubject={Random matrix estimates for quantum linear systems}}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\color{sea} RANDOM MATRICES\quad /\quad QUANTUM ALGORITHMS}
+\fancyhead[R]{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}30 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\fontsize{8.5}{11}\selectfont\color{muted}Projected inverses in the GOE and GUE}
+\fancyfoot[R]{\sffamily\fontsize{8.5}{11}\selectfont\color{sea}\bfseries\thepage\quad /\quad 7}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.6pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.6pt\hfill}\vskip 5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\pan}[1]{{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}#1\par}\vspace{1pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\fontsize{12}{15}\selectfont\color{sea}#1\par}\vspace{-1pt}}
+\newcommand{\focus}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\note}[1]{{\sffamily\fontsize{9.2}{12.2}\selectfont\color{muted}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\bn}[1]{\lVert #1\rVert}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\pr}{\mathsf{P}}
+\newcommand{\thp}{\Theta_{\pr}}
+\newcommand{\betad}{\operatorname{Beta}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm{I}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\M}{\mathcal M}
+\begin{document}
+\fontsize{11.5}{14.1}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\pan{Projected inverses in the GOE and GUE}
+\textbf{A rank-$k$ projection typically keeps a fraction $\sqrt{k/n}$ of the inverse operator norm.}
+For a random right-hand side it also keeps about that fraction of the solution norm. These effects cancel in the leading cost of the projected solver of Liang and Liu [1].
+
+\sect{Model and result}
+Let $H$ be a centered $n\times n$ GOE or GUE matrix with $\E|H_{ij}|^2=1/n$ for $i\ne j$. Set $B=H/\bn H$ for unit block normalization. Take an independent orthogonal projection $\Pi$ of rank $1\le k\le n$, real for GOE and complex for GUE. It may be fixed. All matrix norms below are spectral unless marked otherwise. Define
+\[
+  D=\frac{\bn{\Pi B^{-1}}}{\bn{B^{-1}}},\qquad
+  F=\frac{\bn{\Pi x}}{\bn{x}},\qquad x=B^{-1}b.
+\]
+Only the claims about $x$ and the query factors require $b$. We take it uniform on the corresponding unit sphere, independent of $H$ and $\Pi$.
+\focus{\centering
+$\displaystyle
+ D=\thp\!\left(\sqrt{k/n}\right),\qquad
+ \E D\asymp \sqrt{k/n},\qquad
+ \E\left|\frac{n}{k}D^2-1\right|=O(k^{-1/2}).
+$\par\smallskip
+For $k\to\infty$, the leading constant is one. For fixed $k$, a random factor survives.}
+\sect{How quickly does the ratio concentrate?}
+\note{The dots are medians of $D/\sqrt{k/n}$ and the bars span the 10th to 90th percentiles. Each panel uses 12,000 independent matrices of dimension 256. The reference line is one.}
+\vspace{1pt}
+\includegraphics[width=\linewidth]{concentration.pdf}
+\vspace{-7pt}
+
+\textbf{At rank 16}, the median $D$ was 0.254 in both ensembles. The median of $D/F$ was 1.010 in GOE and 1.009 in GUE. This leaves little typical amplification overhead compared with the full solver, even though solving first and then projecting would cost a factor of about four.
+
+\note{Pages 6–7 connect the MIT determinant calculation to rare, nearly singular inputs. This note analyzes the norm expressions in [1] with tight input estimates. It supplies no average-case lower bound. Writing $Y_n=\thp(c_n)$ means that both $Y_n/c_n$ and $c_n/Y_n$ are tight. The results here are derived for the stated Gaussian model.}
+\newpage
+\pan{Why the square root appears}
+Write $H=U\operatorname{diag}(\lambda_j)U^*$ with eigenvalues ordered by increasing absolute value. Set $t_j=n|\lambda_j|$, $a_j=t_1/t_j$, $A=\operatorname{diag}(a_j)$ and $P=U^*\Pi U$. The inverse is almost surely defined. By orthogonal or unitary invariance, we may sample $U$ from Haar measure independently of the eigenvalues. The signs of the eigenvalues drop out of the operator norm. Thus
+\[
+  D^2=\bn{APA},\qquad S=\tr A^2=\frac{\bn{H^{-1}}_{\rm F}^2}{\bn{H^{-1}}^2}.
+\]
+\sect{1. The inverse has bounded expected stable rank}
+Let $N(t)$ count eigenvalues with $n|\lambda_j|\le t$. After rescaling, Theorem 7 of Najnudel and Virág [2] bounds the mean squared discrepancy of $N(t)$ from its semicircle prediction by $C\log(2+t)$ for $1\le t\le n$. That prediction is comparable to $t$ and at most $2t/\pi$. Consequently
+\[
+ \PP(t_1>t)\le C\frac{\log(2+t)}{t^2},\qquad
+ \PP(t_j<j/2)\le C\frac{\log(2+j)}{j^2}.
+\]
+On $t_j\ge j/2$, $a_j^2\le\min(1,4t_1^2/j^2)$. Integrating the first tail up to $j/2$ and adding the second gives
+\[
+  \E a_j^2\le C\frac{\log^2(2+j)}{j^2},\qquad
+  \sup_n\E S<\infty,\qquad \sup_n\E\sum_{j>m}a_j^2\longrightarrow0.
+\]
+This controls all near-zero eigenvalues, including samples with two almost equally large inverse singular values.
+\sect{2. The eigenvectors give the projection factor}
+Put $c=2/\beta$, where $\beta=1$ for GOE and $2$ for GUE. For $k<n$, $P_{ii}$ is $\betad(k/c,(n-k)/c)$ by normalized Gaussian coordinates. From $P^2=P$ and permutation symmetry, for $i\ne j$,
+\[
+ \E_U\left|\tfrac nk P_{ii}-1\right|^2=\frac{c(n-k)}{k(n+c)},\qquad
+ \E_U\left|\tfrac nk P_{ij}\right|^2=\frac{n(n-k)}{k(n-1)(n+c)} .
+\]
+Each is at most $2/k$. The operator norm difference is bounded by the Frobenius norm of the difference. Since $\bn{A^2}=1$, conditioning on the eigenvalues gives
+\[
+ \E_U\left|\frac nk D^2-1\right|\le
+ \left(\E_U\bn{A(\tfrac nk P-I)A}_{\rm F}^2\right)^{1/2}
+ \le \sqrt{2/k}\,S .
+\]
+Averaging proves the stated $L^1$ estimate. Also $P_{11}\le D^2\le\tr(APA)$, so $\E D^2\le(k/n)\E S$ and $\E D\ge\E\sqrt{P_{11}}\asymp\sqrt{k/n}$. Beta lower tails and the second-moment bound give the stated typical scale. For $k=n$ the ratio is exactly one.
+
+\sect{3. Fluctuations for growing rank}
+For $k\to\infty$ and $k/n\to\eta<1$, the beta central limit theorem gives
+\[
+ \sqrt k\left(D\sqrt{n/k}-1\right)\ \Longrightarrow\quad
+ \mathcal N\!\left(0,\frac{1-\eta}{2\beta}\right).
+\]
+Indeed the gap $1-a_2^2$ has a tight reciprocal by the simple bulk limit on page 3, which has no tied absolute values. The perturbation above is $O_{\pr}(k^{-1/2})$. Expanding the top eigenvalue at $A^2$ gives $(n/k)D^2=(n/k)P_{11}+O_{\pr}(1/k)$, since the remainder is bounded by twice the squared perturbation norm divided by the gap when the norm is below half the gap. Now take square roots.
+
+\newpage
+\pan{The fixed-rank limit}
+When $k$ stays fixed, $D/\sqrt{k/n}$ keeps fluctuating as $n$ grows. Both the local eigenvalue process and the projected eigenvectors contribute to the limit.
+
+\sect{A Gaussian vector at each bulk eigenvalue}
+Let $\mathcal X_\beta$ be the unit-intensity sine process for the appropriate symmetry class and $d=\min_{s\in\mathcal X_\beta}|s|$. Independently attach a standard Gaussian vector $g_s$ of dimension $k$ to each point, real or complex with $\E g_sg_s^*=I_k$. Then
+\focus{\centering
+$\displaystyle \sqrt n\,D\ \xrightarrow{\ \mathrm{law}\ }\quad
+   \left\|\sum_{s\in\mathcal X_\beta}\frac{d^2}{s^2}\,g_sg_s^*\right\|^{1/2}.$}
+To see this, take $\Pi$ to select the first $k$ coordinates and let $w_j$ be the first $k$ entries of column $j$ of $U$. Then $nD^2$ is the norm of $\sum_j a_j^2(\sqrt n w_j)(\sqrt n w_j)^*$. For any fixed number of columns, the Gaussian QR construction gives independent Gaussian limits for these scaled blocks. The eigenvalues converge locally by Valkó and Virág [3]. The choice of local intensity cancels in every ratio. The expected trace discarded beyond the first $m$ columns is $k\E\sum_{j>m}a_j^2$, which tends uniformly to zero by page 2. The same truncation gives convergence of second moments of $\sqrt n D$ since each fixed Haar block has bounded scaled fourth moments.
+
+\sect{A numerical constant at rank one}
+For $k=1$, the trace and operator norm agree in the projected space. Exactly $\E_U[nD^2]=S$. Write $G(r)$ for the probability of no sine points in $(-r,r)$ and $1+h_r(s)$ for the point intensity at $s>r$ conditional on that gap. Expanding $d^2=\int_0^d 2r\,dr$ and applying Tonelli's theorem yields
+\[
+ C_\beta^2=\lim_{n\to\infty}n\E D^2
+ =\E\sum_{s\in\mathcal X_\beta}\frac{d^2}{s^2}
+ =4\int_0^\infty G(r)\left[1+r\int_r^\infty\frac{h_r(s)}{s^2}\,ds\right]dr .
+\]
+The constant term inside the brackets integrates the unit background exactly. We evaluated the conditional intensity by varying the Fredholm gap determinant for the scalar GUE or two-component GOE sine kernel [5]. For $I=(-r,r)$ the Schur complement for adding a small interval near $s$ gives
+\[
+ h_r(s)=\frac{1}{p}\tr\left[K(s,I)(1-K_I)^{-1}K(I,s)\right],
+ \qquad p=1\ \text{(GUE)},\quad p=2\ \text{(GOE)} .
+\]
+Here $K$ is the corresponding unit-density kernel and the trace is over its $p$ components. The script \texttt{palm.py} implements the calculation and checks it against separate gap formulas.
+\begin{center}
+\begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Ensemble & $\lim n\E D^2$ & $\lim\sqrt{n\E D^2}$ & $\sqrt n\,\E D$ at $n=256$ (MC)\\
+\midrule
+GOE & 1.57553 & 1.25520 & $1.0989\ \pm\ 0.0055$\\
+GUE & 1.50082 & 1.22508 & $1.1301\ \pm\ 0.0042$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{The first two columns are numerical limits from quadrature. Changing the resolution and exterior cutoff changed the squared constants by less than $7\times10^{-8}$. This is an empirical check. The last column gives a finite-size arithmetic mean and one Monte Carlo standard error. Root-mean-square and arithmetic mean differ substantially here.}
+\newpage
+\pan{What the two oracles cost}
+Let $\kappa=\bn{B^{-1}}$, $L=\log(1/\epsilon)$, $W=\kappa/\bn{x}$, and $J=D/F$. With the norm information specified in Theorem 1 of [1] tight to constants, the two expressions inside its big-$O$ bounds are
+\[
+  \M=\kappa(J+L),\qquad \V=WJ=\frac{\bn{\Pi B^{-1}}}{\bn{\Pi B^{-1}b}} .
+\]
+\sect{Typical cost and the source of the cancellation}
+Write $z=U^*b$. This is a uniform direction independent of $U$ and the eigenvalues. Conditional on $z$ and the spectrum, $x/\bn x$ is uniform. For $k<n$, $F^2\sim\betad(\beta k/2,\beta(n-k)/2)$. Thus $F=\thp(\sqrt{k/n})$. Page 2 gives the same scale for $D$, so $J=\thp(1)$ and $J\to1$ in probability for growing $k$. No independence of $D$ and $F$ is needed.
+
+Since $W^{-2}=\sum_j a_j^2|z_j|^2\ge|z_1|^2$ and $\E W^{-2}=\E S/n$, we have $W=\thp(\sqrt n)$. The count estimate on page 2 and the one-point bound in [4] imply $t_1=\thp(1)$. With $\bn H=\thp(1)$, this gives $\kappa=\thp(n)$. Hence
+\[
+ \M=\thp\big(n(1+L)\big),\qquad \V=\thp(\sqrt n).
+\]
+\sect{The mean matrix bound diverges}
+For $n\ge2$, fix the other eigenvalues in separated intervals away from zero. The Gaussian joint eigenvalue density stays positive as one eigenvalue crosses zero. Integrating $1/|\lambda|$ there diverges. Thus $\E\kappa=\infty$ and $\E\M=\infty$ for the paper's $\epsilon\le1/4$. Even $\E[\kappa J]=\infty$. Conditional on the spectrum and $z$, $D\ge\bn{\Pi u_1}$, where $u_1$ is the nearest eigenvector. That lower bound and $F$ have the same marginal law, so Jensen applied to $\log J$ gives $\E_U J\ge1$.
+
+\sect{The mean vector bound is usually finite}
+For $k=1$, $\V^{-2}$ conditional on $B,\Pi$ has law $\betad(\beta/2,\beta(n-1)/2)$. Thus $\E\V$ is infinite for real $b$ and equals $\sqrt\pi\,\Gamma(n)/\Gamma(n-1/2)$ for complex $b$. The latter is an upper bound for every complex rank, by using the leading right singular vector. For a known one-dimensional range the output ray is fixed, so the diverging bound alone says nothing about the intrinsic difficulty of preparing that ray.
+
+For real $k\ge2$, let $s_1\ge s_2$ be the two largest singular values of $\Pi H^{-1}$. The first two right singular coordinates of $b$ have a uniform angle. Integrating their contribution gives $\E_b\V\le C\sqrt n(1+\log(s_1/s_2))$. Indeed the inverse radius has mean $O(\sqrt n)$, and the angular integral is bounded by a constant times $\int_0^1 (t^2+(s_2/s_1)^2)^{-1/2}dt$. The log moment is uniformly bounded as shown on page 5. The typical lower bound now gives $\E\V\asymp\sqrt n$ whenever $\beta k>1$.
+\sect{A finite average with a condition-number cutoff}
+For sufficiently large fixed $C$, conditioning on $\kappa\le Cn$ gives $\E[\M\mid \kappa\le Cn]\asymp n(1+L)$ for $\beta k>1$. To see this, condition on $z$ and the eigenvalues. From $D^2\le\sum a_j^2P_{jj}$ and the beta moments, $\bn D_{L^3(U)}\lesssim\sqrt{Sk/n}$ and $\bn{1/F}_{L^{3/2}(U)}\lesssim\sqrt{n/k}$. Hölder gives $\E_U J\lesssim\sqrt S$. Apply page 2 and the typical scale of $\kappa$. In real rank one, $\kappa J=\bn{x}\,\V\ge\V$, so this cutoff alone leaves the mean infinite.
+\focus{\textbf{Scope.} A projection chosen to keep the eigenvector nearest zero gives $D=1$ even at rank one. A spectral shift that opens a gap at zero also changes the stable-rank argument.}
+\newpage
+\pan{Quantitative checks and comparison}
+\note{Each row uses 12,000 matrices per ensemble at $n=256$. The last two columns average the vector factor over the right-hand side by numerical integration conditional on each matrix. Values of $J$ are paired ratios computed before taking medians.}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rr rr rr rr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Mean $D$} & \multicolumn{2}{c}{Median $J$} & \multicolumn{2}{c}{$\E\V/\sqrt n$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+$k$ & $\sqrt{k/n}$ & GOE & GUE & GOE & GUE & GOE & GUE\\
+\midrule
+1&.0625&.0687&.0706&1.287&1.178&$\infty$&1.770\\
+2&.0884&.0947&.0961&1.117&1.083&2.195&1.345\\
+4&.1250&.1303&.1315&1.050&1.040&1.692&1.219\\
+8&.1768&.1813&.1824&1.019&1.019&1.554&1.166\\
+16&.2500&.2540&.2544&1.010&1.009&1.499&1.139\\
+32&.3536&.3565&.3566&1.006&1.004&1.474&1.126\\
+64&.5000&.5026&.5022&1.003&1.002&1.462&1.119\\
+256&1&1&1&1&1&1.451&1.113\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Across the nontrivial ranks the Monte Carlo standard error of the mean of $D$ is below 0.0004. Additional checks used 4,000 draws per ensemble at $n=64$ and 3,000 at $n=512$. We sampled exact Hermite tridiagonal spectra and independent Haar frames. A separate 1,200 dense matrices per ensemble at $n=64$ checked the calculation.}
+
+\sect{Comparison with solving first and projecting}
+The baseline in Table 1 of [1] has vector factor $W/F$. Since $W$ is independent of $F$ and $\E W\asymp\sqrt n$ by the $k=n$ result, its mean is of order $n/\sqrt k$ for $\beta k>1$ by the inverse beta moment. The ratio of the two vector expressions on the same instance is exactly $1/D$. At $n=256,k=16$, the estimated mean factors go from 97.2 to 24.0 in GOE and from 72.9 to 18.2 in GUE. The baseline matrix factor $\kappa F^{-1}\log(1/(\epsilon F))$ also carries the projection penalty. Neither comparison counts the cost of obtaining the norm estimates or constructing the input oracles.
+
+\sect{Why the real two-coordinate argument is uniform}
+Let $Y=\Pi U_{:,1:2}$ use the first two columns in absolute eigenvalue order. Restricting the input to these columns gives $s_2\ge n\,s_{\min}(Y)/t_2$. Therefore
+\[
+ \frac{s_1}{s_2}\le\frac{t_2}{t_1}\,\frac{D\sqrt{n/k}}{s_{\min}(Y)\sqrt{n/k}} .
+\]
+The positive log moments of $t_2$, $1/t_1$ and $D\sqrt{n/k}$ are bounded by [2], [4] and page 2, respectively. For $t_2>n$, use $t_2\le n\bn{H}_{\rm F}$ and Cauchy–Schwarz with $\PP(t_2>n)=O(\log(2+n)/n^2)$. By Gaussian QR, the reciprocal of the scaled minimum singular value is bounded by $\bn{G_n/\sqrt n}/s_{\min}(G_k/\sqrt k)$ for the first $k$ rows of an $n\times2$ standard Gaussian matrix. The denominator is at least the product of the two scaled QR diagonals divided by $\bn{G_k/\sqrt k}$. These diagonals have laws $\chi_k/\sqrt k,\chi_{k-1}/\sqrt k$, with uniformly bounded absolute log moments.
+
+\vspace{2pt}
+\note{\textbf{Sources}\quad [1] \src{2612.45795}{Liang and Liu, Theorem 1 and Table 1}.\quad [2] \src{1904.00858}{Najnudel and Virág, Theorem 7}.\\[2pt][3] \src{0712.2000}{Valkó and Virág, Theorem 1}.\quad [4] \src{1509.01799}{Aizenman et al., Theorem 1}.\quad [5] \src{solv-int/9509007}{Tracy and Widom, Sections II and IV}.}
+\newpage
+\pan{From a log determinant to an inverse norm}
+Ravi Andrew Bajaj’s 2016 MIT 18.338 project [6] studies the log determinant through Gaussian singular values. Two links to projected linear systems follow. Varying the determinant in a prescribed direction recovers the projected inverse norm exactly. The even-order GOE determinant factor in Section 2 of [6] also measures the frequency of nearly singular systems one dimension higher.
+
+\sect{A directional determinant for any rank}
+For a Hermitian invertible $B$, put $p_\Pi(t)=\det(B^2-t\Pi)/\det(B^2)$. Factoring $B$ from both sides gives
+\[
+ p_\Pi(t)=\det(I-t B^{-1}\Pi B^{-1})
+ =\prod_{j=1}^k(1-t s_j^2),\qquad s_j=\sigma_j(\Pi B^{-1}).
+\]
+Here $s_j$ are the nonzero singular values, since $B^{-1}\Pi B^{-1}=(\Pi B^{-1})^*(\Pi B^{-1})$. Write $\tau_\Pi$ for the first positive zero of $p_\Pi$. Then
+\[
+ D^2=\frac{\tau_I}{\tau_\Pi},\qquad
+ -\frac{(\log p_\Pi)^{(q)}(0)}{(q-1)!}=\sum_{j=1}^k s_j^{2q}\quad(q=1,2,\ldots).
+\]
+Thus rank one needs only the first derivative. For $\Pi=uu^*$, with $V$ an orthonormal basis of $u^\perp$, the cofactor formula gives $\bn{\Pi B^{-1}}^2=\det(V^*B^2V)/|\det B|^2$. For higher ranks the first derivative gives the squared Frobenius norm. The first zero, or the large-$q$ limit of the power sums, separates the top singular value. The undeformed scalar log determinant alone loses this directional information.
+
+\sect{The special chi factor in odd-dimensional GOE tails}
+Use $M_n=\sqrt n H$ and denote its eigenvalue intensity by $\rho_{n,\beta}$, integrating to $n$. Write $Z_n$ for the integral over $\R^n$ of $\exp(-\beta\sum_i\lambda_i^2/4)\prod_{i<j}|\lambda_i-\lambda_j|^\beta$. Setting one eigenvalue to zero in this density [3] gives, by the Gaussian integral [8],
+\[
+ \rho_{n,\beta}(0)=\frac{n Z_{n-1}}{Z_n}\E|\det M_{n-1}|^\beta,\qquad
+ \frac{n Z_{n-1}}{Z_n}=\frac{n(\beta/2)^{(1+\beta(n-1))/2}\Gamma(1+\beta/2)}{\sqrt{2\pi}\,\Gamma(1+n\beta/2)}.
+\]
+For GOE and $n=2m+1$, write $X\sim\chi_1$, $Y\sim\chi_{2m}$ independently. The factor in Bornemann and La Croix [7] is the \emph{square} of the variable in [6]. Put
+\[
+ a_m=\E[(\chi^{\circ}_{2m})^2]=\E\big[X\sqrt{X^2+2Y^2}\big].
+\]
+The rest of the product has mean $(2m-1)!!$. Since $X^2/(X^2+Y^2)$ is $\betad(1/2,m)$ independently of $X^2+Y^2\sim\chi^2_{2m+1}$, direct integration gives
+\focus{\centering $\displaystyle
+ a_m=\frac{2m+1}{\mathrm B(1/2,m)}\int_0^1 t^{m-1}\sqrt{1+t}\,dt,\qquad
+ \rho_{2m+1,1}(0)=\frac{a_m}{2\sqrt\pi}.
+ $}
+\note{This uses the defining random variable in Section 2 of [6] directly. See also the \href{https://github.com/rbajaj5/goe-determinant-factor-density}{corrected density and moment calculations}. For example, $a_1=2\sqrt2-1$ and $a_2=\sqrt2+1$.}
+\newpage
+\pan{How much does projection reduce the tail?}
+All limits on this page take $t\to\infty$ at fixed $n\ge2$. For the Wigner scaling $H=M_n/\sqrt n$, the one-point intensity from page 6 gives
+\[
+ \lim_{t\to\infty}t\,\PP(\bn{H^{-1}}>t)=2\sqrt n\,\rho_{n,\beta}(0).
+\]
+Indeed the expected count in $(-\sqrt n/t,\sqrt n/t)$ for $M_n$ has this leading coefficient. The probability of two or more points there is $O(t^{-2-\beta})$ by the Vandermonde factor. The other parity cases from the products in [7] give a common even-order intensity and a separate odd GUE formula,
+\[
+ \rho_{2m,1}(0)=\rho_{2m,2}(0)=\frac{\sqrt2\,\Gamma(m+1/2)}{\pi\Gamma(m)},\quad
+ \rho_{2m+1,2}(0)=\frac{(2m+1)\binom{2m}{m}}{4^m\sqrt{2\pi}} .
+\]
+\sect{A beta moment for the projected tail}
+For $A_0=H$ or $B$, write $K=\bn{A_0^{-1}}$ and $c=\lim t\,\PP(K>t)$. In the unit-normalized case $A_0=B$, write $c=c_B$. Then
+\[
+ c_B=\frac{2nZ_{n-1}}{Z_n}\E\!\left[|\det M_{n-1}|^\beta\bn{M_{n-1}}\right],\qquad
+ \lim_{t\to\infty}\frac{\PP(\bn{\Pi A_0^{-1}}>t)}{\PP(K>t)}
+ =\frac{\Gamma((\beta k+1)/2)\Gamma(\beta n/2)}{\Gamma(\beta k/2)\Gamma((\beta n+1)/2)} .
+\]
+For a proof, single out the eigenvalue of $M_n$ nearest zero, write it as $v/t$, and call the other eigenvalues $y$. On $K>t$ the range of $|v|$ is bounded by $w=\sqrt n$ for $H$ or $w=\max|y_j|$ for $B$. At fixed $v,y$ with distinct nonzero $y_j$, the singular mode dominates. Thus $D\to q=\bn{\Pi u_1}$ and the projected event tends to $|v|<wq$ up to a null boundary. The Vandermonde factors involving $v/t$ are bounded by $\prod_j(2|y_j|)^\beta$. This gives an integrable Gaussian majorant after integration over $|v|<w$. The ratio is $\E q$ by independence of the eigenvectors.
+
+\sect{The matrix query factor restores the full tail}
+For $\beta k>1$ and $L=\log(1/\epsilon)$ fixed, the same limit gives $F\to q$ almost surely, since the first component of $U^*b$ is nonzero almost surely. Hence $J\to1$. Now $|v|$ may extend beyond $w$. Conditional on the eigenvalues, $J\le 1/F$, and $\E F^{-p}<\infty$ for $1<p<\beta k$. The event $\M>t$ therefore has conditional probability bounded by $\min(1,C(w/|v|)^p)$. Its integral in $v$ is $O(w)$, justifying dominated convergence. It follows that
+\[
+ \PP(\M>t)\sim(1+L)c_B/t,\qquad
+ \E\min(\M,T)\sim(1+L)c_B\log T\quad (T\to\infty).
+\]
+\textbf{Check at $n=3$, $k=1$.} For GOE, the $H$ tail coefficient is $\sqrt{3/\pi}(2\sqrt2-1)$. The projected-to-full tail ratios predicted for GOE and GUE are $1/2$ and $8/15$. At $t=100$, one million independent matrices in each ensemble gave 0.4985 and 0.5341 for $H$, and 0.5012 and 0.5374 for $B$.
+
+\note{[6] \href{https://web.mit.edu/18.338/www/projects/bajaj_report.pdf}{Bajaj, MIT 18.338 project, Section 2}.\quad [7] \src{1502.05946}{Bornemann and La Croix, Corollary 5.1 and Eq. (6.1)}.\\[2pt][8] \href{https://staff.math.su.se/shapiro/UIUC/4.pdf}{Gaussian Ensembles. Level Density, Gaussian partition function}.}
+\end{document}

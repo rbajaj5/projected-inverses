@@ -1,0 +1,12 @@
+GOE   max gap and slope check error 1.783e-10
+ m  nr   x-r max  r max      E[H]        sqrt(E[H])
+16  42      24     3.0    1.57552689     1.25519994
+20  72      64     3.5    1.57552826     1.25520049
+24  88     120     3.5    1.57552833     1.25520051
+Last change in E[H] 6.825e-08
+GUE   max gap and slope check error 1.500e-10
+ m  nr   x-r max  r max      E[H]        sqrt(E[H])
+16  42      24     3.0    1.50081650     1.22507816
+20  72      64     3.5    1.50081707     1.22507839
+24  88     120     3.5    1.50081710     1.22507840
+Last change in E[H] 2.797e-08

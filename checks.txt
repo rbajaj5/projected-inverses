@@ -1,0 +1,9 @@
+beta 1 max quadrature drift 3.375077994860476e-14
+   k 1 dense vs spectral mean difference in SE 0.439 squared projection KS 0.0113
+   k 4 dense vs spectral mean difference in SE 1.624 squared projection KS 0.0142
+   k 16 dense vs spectral mean difference in SE 0.981 squared projection KS 0.0139
+beta 2 max quadrature drift 5.46229728115577e-14
+   k 1 dense vs spectral mean difference in SE 0.259 squared projection KS 0.0105
+   k 4 dense vs spectral mean difference in SE 0.575 squared projection KS 0.0129
+   k 16 dense vs spectral mean difference in SE 0.98 squared projection KS 0.018
+PASS
